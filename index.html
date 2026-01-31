@@ -83,15 +83,33 @@ display: flex; align-items: center; gap: 15px;
 background: rgba(255, 255, 255, 0.9); padding: 15px; border-radius: 15px;
 width: 100%; text-align: left; border-left: 5px solid var(--main-purple);
 }
+playing-icon {
+animation: pulse 1s infinite alternate;
+display: inline-block;
+}
+
+@keyframes pulse {
+from { transform: scale(1); opacity: 0.8; }
+to { transform: scale(1.2); opacity: 1; }
+}
+
 </style>
 </head>
 <body>
+<audio id="bdayMusic" loop>
+<source src="https://files.catbox.moe/mhssys.mp4" type="audio/mpeg">
+</audio>
+
+<audio id="favSong">
+<source src="https://files.catbox.moe/o6xgbx.mp3" type="audio/mpeg">
+</audio>
+
 
 <div id="s1" class="screen active animate__animated animate__fadeIn">
-<h1 style="margin-top: 50px;">Happy Birthday, Naomi! 💜</h1>
+<h1 style="margin-top: 50px;">Happy Birthday, Naomi!💜</h1>
 <div class="card">
 <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbnY5cXp4YTR6Z3R6ZHJ4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v6aOjy0Qo1fIA/giphy.gif" class="pixel-art">
-<p>I created a digital world just for you today, in your favorite color.</p>
+<p>কিছুই দিতে পারলাম না এবার তাই ইটা তোর জন্য </p>
 <button class="btn" onclick="go(2)">Ready for the surprise?</button>
 </div>
 </div>
@@ -100,7 +118,7 @@ width: 100%; text-align: left; border-left: 5px solid var(--main-purple);
 <h1>For My Queen 👑</h1>
 <div class="card animate__animated animate__zoomIn">
 <p>To my dearest Naomi,<br><br>
-You make every day feel like a movie. Thank you for being the most incredible girl I know. Today is all about you! ✨</p>
+Ami hoyto kokhono tor mon moto  kichui dite pari nai but tore tore onek kosto dichi sobkichur jonno sorry ebar kichu gift dite caichilam but parlam na Ghataili aste parlam na jaik hok ajker din tor valo jak Happy Birthday Now me than you✨</p>
 <div style="font-size: 50px;">✨💜✨</div>
 <button class="btn" onclick="go(3)">Next: Make a Wish</button>
 </div>
@@ -117,27 +135,42 @@ You make every day feel like a movie. Thank you for being the most incredible gi
 </div>
 
 <div id="s4" class="screen animate__animated animate__fadeIn">
-<h1>Your Birthday Vibes 🎵</h1>
+<h1>This is for you❤️</h1>
 <div class="card">
 <div class="playlist-card">
-<div style="font-size: 30px;">🔮</div>
+<div class="playing-icon" style="font-size: 30px;">💿</div>
 <div>
-<strong>Dil Ka Jo Haal Hai</strong><br>
-<small> Naomi's Birthday Anthem </small>
+<strong>ভয় নেই আছি আমি পাশে,
+হাতখানা ধরে আছি হেসে❤️</strong><br>
+<small>My promise to you</small>
 </div>
 </div>
-<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZleHhxZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/Lp8m7yA6Y4y20/giphy.gif" class="pixel-art" style="margin-top:20px; width: 150px;">
+<img src="https://ibb.co.com/TqTDx96c"><img src="https://i.ibb.co.com/S7xD4FbN/unnamed.jpg"class="pixel-art"style="margin-top:30px; width: 150px;">
 <h2>I Love You! 💜</h2>
-<p>Enjoy your special day, Naomi!</p>
+<p>Enjoy your special day</p>
 </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
 <script>
 function go(s) {
+const bdayMusic = document.getElementById('bdayMusic');
+const favSong = document.getElementById('favSong');
+
+// Logic for Screen 4 (The Handoff)
+if (s === 4) {
+bdayMusic.pause(); // Stop the birthday music
+favSong.play().catch(e => console.log("Playback failed"));
+}
+// Logic for starting music on the first click
+else if (s > 1 && bdayMusic.paused) {
+bdayMusic.play().catch(e => console.log("Playback failed"));
+}
+
+// Standard screen switching
 document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
 document.getElementById('s' + s).classList.add('active');
-window.scrollTo(0,0);
+window.scrollTo(0, 0);
 }
 
 function cutCake() {
@@ -167,4 +200,3 @@ setTimeout(() => heart.remove(), 4000);
 </script>
 </body>
 </html>
-
